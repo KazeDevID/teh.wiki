@@ -1,4 +1,4 @@
-# teh-bot - API Quick Reference
+# Teh - API Quick Reference
 
 ## Installation & Setup
 
@@ -24,7 +24,8 @@ const bot = new TelegramBot('YOUR_BOT_TOKEN', { polling: true });
 
 ## Core Methods
 
-### Modern Unified Messaging The `sendMessage` method is now unified. You can send text or media by passing an object.
+### Modern Unified Messaging (Baileys Style) [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L101)
+The `sendMessage` method is now unified. You can send text or media by passing an object.
 
 ```javascript
 // Send text
@@ -33,13 +34,13 @@ await bot.sendMessage(chatId, 'Hello world!')
 // Send Image
 await bot.sendMessage(chatId, { 
   image: './photo.jpg', 
-  caption: 'Here's the photo!' 
+  caption: 'Check this out!' 
 })
 
 // Send Video
 await bot.sendMessage(chatId, { 
   video: fs.createReadStream('./clip.mp4'),
-  caption: 'Here's the video!'
+  caption: 'A cool video'
 })
 
 // Send Buffer
@@ -55,95 +56,60 @@ await bot.getMe()
 ```
 
 ### Sending Messages
-```javascript
-// Text
-await bot.sendMessage(chatId, 'Hello!', { parse_mode: 'HTML' })
-
-// Photo
-await bot.sendPhoto(chatId, photo, { caption: 'Photo' })
-
-// Document
-await bot.sendDocument(chatId, document)
-
-// Audio/Video
-await bot.sendAudio(chatId, audio)
-await bot.sendVideo(chatId, video)
-await bot.sendAnimation(chatId, gif)
-
-// Voice/Video Note
-await bot.sendVoice(chatId, voice)
-await bot.sendVideoNote(chatId, videoNote)
-
-// Sticker
-await bot.sendSticker(chatId, sticker)
-
-// Location/Venue/Contact
-await bot.sendLocation(chatId, lat, lon)
-await bot.sendVenue(chatId, lat, lon, title, address)
-await bot.sendContact(chatId, phone, firstName)
-
-// Poll/Dice
-await bot.sendPoll(chatId, question, ['A', 'B', 'C'])
-await bot.sendDice(chatId, { emoji: '🎲' })
-
-// Chat Action
-await bot.sendChatAction(chatId, 'typing')
-```
+- **Text**: `await bot.sendMessage(chatId, 'Hello!', { parse_mode: 'HTML' })` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L101)
+- **Photo**: `await bot.sendPhoto(chatId, photo, { caption: 'Photo' })` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L129)
+- **Document**: `await bot.sendDocument(chatId, document)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L137)
+- **Audio**: `await bot.sendAudio(chatId, audio)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L133)
+- **Video**: `await bot.sendVideo(chatId, video)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L141)
+- **Animation**: `await bot.sendAnimation(chatId, gif)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L145)
+- **Voice**: `await bot.sendVoice(chatId, voice)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L149)
+- **Video Note**: `await bot.sendVideoNote(chatId, videoNote)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L153)
+- **Sticker**: `await bot.sendSticker(chatId, sticker)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L157)
+- **Location**: `await bot.sendLocation(chatId, lat, lon)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L161)
+- **Venue**: `await bot.sendVenue(chatId, lat, lon, title, address)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L170)
+- **Contact**: `await bot.sendContact(chatId, phone, firstName)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L181)
+- **Poll**: `await bot.sendPoll(chatId, question, ['A', 'B', 'C'])` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L190)
+- **Dice**: `await bot.sendDice(chatId, { emoji: '🎲' })` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L199)
+- **Chat Action**: `await bot.sendChatAction(chatId, 'typing')` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L206)
 
 ### Message Management
-```javascript
-// Edit
-await bot.editMessageText(text, { chat_id, message_id })
-await bot.editMessageCaption({ chat_id, message_id, caption })
-await bot.editMessageReplyMarkup({ chat_id, message_id, reply_markup })
-
-// Delete
-await bot.deleteMessage(chatId, messageId)
-
-// Forward/Copy
-await bot.forwardMessage(toChatId, fromChatId, messageId)
-await bot.copyMessage(toChatId, fromChatId, messageId)
-```
+- **Edit Text**: `await bot.editMessageText(text, { chat_id, message_id })` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L231)
+- **Edit Caption**: `await bot.editMessageCaption({ chat_id, message_id, caption })` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L238)
+- **Edit Markup**: `await bot.editMessageReplyMarkup({ chat_id, message_id, reply_markup })` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L242)
+- **Delete**: `await bot.deleteMessage(chatId, messageId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L246)
+- **Forward**: `await bot.forwardMessage(toChatId, fromChatId, messageId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L213)
+- **Copy**: `await bot.copyMessage(toChatId, fromChatId, messageId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L222)
 
 ### Chat Management
-```javascript
-await bot.getChat(chatId)
-await bot.getChatAdministrators(chatId)
-await bot.getChatMemberCount(chatId)
-await bot.getChatMember(chatId, userId)
-
-await bot.setChatTitle(chatId, title)
-await bot.setChatDescription(chatId, description)
-
-await bot.pinChatMessage(chatId, messageId)
-await bot.unpinChatMessage(chatId)
-await bot.unpinAllChatMessages(chatId)
-
-await bot.leaveChat(chatId)
-await bot.banChatMember(chatId, userId)
-await bot.unbanChatMember(chatId, userId)
-await bot.restrictChatMember(chatId, userId, permissions)
-await bot.promoteChatMember(chatId, userId, { can_manage_chat: true })
-```
+- **Get Chat**: `await bot.getChat(chatId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L268)
+- **Get Admins**: `await bot.getChatAdministrators(chatId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L272)
+- **Member Count**: `await bot.getChatMemberCount(chatId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L276)
+- **Get Member**: `await bot.getChatMember(chatId, userId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L280)
+- **Set Title**: `await bot.setChatTitle(chatId, title)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L287)
+- **Set Description**: `await bot.setChatDescription(chatId, description)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L294)
+- **Pin Message**: `await bot.pinChatMessage(chatId, messageId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L301)
+- **Unpin Message**: `await bot.unpinChatMessage(chatId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L309)
+- **Unpin All**: `await bot.unpinAllChatMessages(chatId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L316)
+- **Leave Chat**: `await bot.leaveChat(chatId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L320)
+- **Ban Member**: `await bot.banChatMember(chatId, userId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L324)
+- **Unban Member**: `await bot.unbanChatMember(chatId, userId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L332)
+- **Restrict Member**: `await bot.restrictChatMember(chatId, userId, permissions)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L340)
+- **Promote Member**: `await bot.promoteChatMember(chatId, userId, { can_manage_chat: true })` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L349)
 
 ### File Handling
-```javascript
-const file = await bot.getFile(fileId)
-await bot.downloadFile(fileId, './path/to/save.ext')
-```
+- **Get File**: `const file = await bot.getFile(fileId)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L357)
+- **Download File**: `await bot.downloadFile(fileId, './path/to/save.ext')` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L361)
 
 ### Queries
-```javascript
-await bot.answerCallbackQuery(callbackQueryId, { text: 'Done!' })
-await bot.answerInlineQuery(inlineQueryId, results)
-```
+- **Answer Callback**: `await bot.answerCallbackQuery(callbackQueryId, { text: 'Done!' })` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L253)
+- **Answer Inline**: `await bot.answerInlineQuery(inlineQueryId, results)` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L260)
 
-### Webhook
-```javascript
-await bot.setWebhook('https://your-domain.com/webhook')
-await bot.deleteWebhook()
-await bot.getWebhookInfo()
-```
+### Webhook & Polling
+- **Start Polling**: `await bot.startPolling()` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L413)
+- **Stop Polling**: `await bot.stopPolling()` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L453)
+- **Set Webhook**: `await bot.setWebhook('https://your-domain.com/webhook')` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L824)
+- **Delete Webhook**: `await bot.deleteWebhook()` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L820)
+- **Webhook Info**: `await bot.getWebhookInfo()` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L831)
 
 ## Command Handling
 
@@ -226,6 +192,8 @@ bot.use(async (ctx, next) => {
 ```
 
 ## Context Object
+
+- **Context Creation**: `bot._createContext` [Implementation](https://github.com/kazedevid/teh/blob/main/index.js#L605)
 
 ```javascript
 {
@@ -517,5 +485,3 @@ process.on('SIGINT', () => {
 - [npm Package](https://www.npmjs.com/package/teh-bot)
 
 ---
-
-For more detailed examples, see the `/examples` directory in the repository.
